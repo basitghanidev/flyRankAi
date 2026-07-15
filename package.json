@@ -1,0 +1,11 @@
+{
+  "name": "flyrank-ai-workflow-drill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Structured AI workflow drill for a capstone settings form.",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/settings.test.js",
+    "check": "node --check server.js && node --check settings.js && node --check app.js && npm test"
+  }
+}

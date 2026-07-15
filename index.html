@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FlyRank AI Review Settings</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">FE-03 workflow drill</p>
+        <h1>AI Review Settings</h1>
+      </div>
+      <span class="status-pill">Structured branch</span>
+    </header>
+
+    <main class="layout">
+      <section class="form-panel" aria-labelledby="settingsTitle">
+        <div class="section-heading">
+          <h2 id="settingsTitle">Project preferences</h2>
+          <p>Configure the review behavior before asking the assistant to check capstone work.</p>
+        </div>
+
+        <form id="settingsForm" novalidate>
+          <div class="field">
+            <label for="projectName">Project name</label>
+            <input
+              id="projectName"
+              name="projectName"
+              type="text"
+              autocomplete="organization"
+              aria-describedby="projectNameHelp projectNameError"
+              aria-invalid="false"
+            >
+            <p id="projectNameHelp" class="help">Use the same name reviewers will see in the repo.</p>
+            <p id="projectNameError" class="error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="ownerEmail">Owner email</label>
+            <input
+              id="ownerEmail"
+              name="ownerEmail"
+              type="email"
+              autocomplete="email"
+              aria-describedby="ownerEmailHelp ownerEmailError"
+              aria-invalid="false"
+            >
+            <p id="ownerEmailHelp" class="help">Used for reviewer follow-up notes.</p>
+            <p id="ownerEmailError" class="error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="reviewGoal">Daily review goal</label>
+            <input
+              id="reviewGoal"
+              name="reviewGoal"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              max="8"
+              aria-describedby="reviewGoalHelp reviewGoalError"
+              aria-invalid="false"
+            >
+            <p id="reviewGoalHelp" class="help">Whole number from 1 to 8.</p>
+            <p id="reviewGoalError" class="error" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="responseTone">Assistant response tone</label>
+            <select
+              id="responseTone"
+              name="responseTone"
+              aria-describedby="responseToneError"
+              aria-invalid="false"
+            >
+              <option value="">Select a tone</option>
+              <option value="balanced">Balanced</option>
+              <option value="direct">Direct</option>
+              <option value="coaching">Coaching</option>
+            </select>
+            <p id="responseToneError" class="error" role="alert"></p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Review strictness</legend>
+            <div class="segmented">
+              <label>
+                <input type="radio" name="riskLevel" value="low" aria-describedby="riskLevelError">
+                Low
+              </label>
+              <label>
+                <input type="radio" name="riskLevel" value="medium" aria-describedby="riskLevelError">
+                Medium
+              </label>
+              <label>
+                <input type="radio" name="riskLevel" value="high" aria-describedby="riskLevelError">
+                High
+              </label>
+            </div>
+            <p id="riskLevelError" class="error" role="alert"></p>
+          </fieldset>
+
+          <label class="toggle">
+            <input id="dailyDigest" name="dailyDigest" type="checkbox">
+            Send daily workflow digest
+          </label>
+
+          <div class="actions">
+            <button id="saveButton" type="submit">Save settings</button>
+            <button id="resetButton" class="secondary" type="button">Reset</button>
+          </div>
+
+          <p id="statusMessage" class="form-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <aside class="summary-panel" aria-labelledby="summaryTitle">
+        <div class="section-heading">
+          <h2 id="summaryTitle">Saved setup</h2>
+          <p>Values below only update after valid settings are saved.</p>
+        </div>
+
+        <dl class="summary-list">
+          <div>
+            <dt>Project</dt>
+            <dd id="summaryProject">Not saved</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd id="summaryEmail">Not saved</dd>
+          </div>
+          <div>
+            <dt>Goal</dt>
+            <dd id="summaryGoal">Not saved</dd>
+          </div>
+          <div>
+            <dt>Tone</dt>
+            <dd id="summaryTone">Not saved</dd>
+          </div>
+          <div>
+            <dt>Strictness</dt>
+            <dd id="summaryRisk">Not saved</dd>
+          </div>
+          <div>
+            <dt>Digest</dt>
+            <dd id="summaryDigest">Disabled</dd>
+          </div>
+        </dl>
+      </aside>
+    </main>
+
+    <script src="settings.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
