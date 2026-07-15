@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FlyRank AI Settings</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel">
+        <p class="eyebrow">Workflow drill</p>
+        <h1>Capstone Settings</h1>
+        <p class="intro">Update a few basic project preferences for the AI workflow.</p>
+
+        <form id="settingsForm" novalidate>
+          <label>
+            Project name
+            <input id="projectName" name="projectName" type="text" placeholder="FlyRank assistant">
+          </label>
+
+          <label>
+            Contact email
+            <input id="email" name="email" type="email" placeholder="name@example.com">
+          </label>
+
+          <label>
+            Notification level
+            <select id="notificationLevel" name="notificationLevel">
+              <option value="">Choose one</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+
+          <label>
+            Daily review goal
+            <input id="dailyGoal" name="dailyGoal" type="number" min="1" max="8" placeholder="3">
+          </label>
+
+          <label class="checkbox">
+            <input id="shareProgress" name="shareProgress" type="checkbox">
+            Share weekly progress summary
+          </label>
+
+          <p id="message" class="message"></p>
+
+          <button type="submit">Save settings</button>
+        </form>
+      </section>
+
+      <section class="summary">
+        <h2>Current setup</h2>
+        <dl>
+          <div>
+            <dt>Project</dt>
+            <dd id="summaryProject">Not set</dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd id="summaryEmail">Not set</dd>
+          </div>
+          <div>
+            <dt>Notifications</dt>
+            <dd id="summaryNotifications">Not set</dd>
+          </div>
+          <div>
+            <dt>Goal</dt>
+            <dd id="summaryGoal">Not set</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
